@@ -96,23 +96,29 @@
       "items": { "type": "string" }
     },
     "datalog": {
-      "description": "Car reports: what each module can record in the app's Datalog tab, to make a setup code from (SETUP_CODE.md).",
+      "description": "What each module can record in the app's Datalog tab, to make a setup code from (SETUP_CODE.md).",
       "type": "object",
-      "required": ["setupCode", "intervalsMs", "modules"],
+      "required": ["setupCode", "intervalsMs", "signals", "modules"],
       "properties": {
         "about": { "type": "string" },
         "setupCode": {
           "type": "object",
-          "required": ["version"],
+          "required": ["version", "app"],
           "properties": {
-            "version": { "description": "The setup code format the values are listed for.", "const": 1 },
+            "version": { "description": "The setup code format the values are listed for.", "const": 2 },
+            "app": { "description": "Whose codes: C, the car app; M, the Motorrad app. It is in each code's check.", "enum": ["C", "M"] },
             "guide": { "description": "The address of SETUP_CODE.md.", "type": "string" }
           }
         },
         "intervalsMs": {
-          "description": "The save intervals a setup code can ask for, in ms, in the order the code indexes them.",
+          "description": "The save intervals a setup code can name, in ms, in the order the code numbers them.",
           "type": "array",
           "items": { "type": "integer", "minimum": 1 }
+        },
+        "signals": {
+          "description": "The named signals, in the order a setup code numbers them (from 0). The list only grows.",
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "examples": ["engine_speed"] }
         },
         "modules": {
           "type": "array",
@@ -122,10 +128,20 @@
             "properties": {
               "name": { "type": "string", "examples": ["DME"] },
               "address": { "description": "The module's diagnostic address, hex.", "type": "string", "pattern": "^0x[0-9A-F]{2}$" },
+              "signals": {
+                "description": "Car reports: the named signals this module has, each with the DID that carries it.",
+                "type": "object",
+                "additionalProperties": { "type": "string", "pattern": "^[0-9A-F]{4}$" },
+                "examples": [{ "engine_speed": "4807" }]
+              },
               "values": {
-                "description": "One line a value: its DID, \"*\" for a common one, a space, its name and unit or the readings it holds. Common values first, then the rest, each in DID order.",
+                "description": "One line a value. Car: its DID, \"*\" for a common one, a space, its name and unit or the readings it holds; common values first, then the rest, each in DID order. Motorrad: its signal id, a space, its name and unit or its readings.",
                 "type": "array",
-                "items": { "type": "string", "pattern": "^[0-9A-F]{4}\\*? \\S", "examples": ["4807* Engine speed (rpm)"] }
+                "items": {
+                  "type": "string",
+                  "pattern": "^([0-9A-F]{4}\\*?|[a-z][a-z0-9_]*) \\S",
+                  "examples": ["4807* Engine speed (rpm)", "engine_speed Engine speed (rpm)"]
+                }
               }
             }
           }

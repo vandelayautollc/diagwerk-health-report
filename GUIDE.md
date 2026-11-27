@@ -61,7 +61,7 @@ modules[] { name, controlUnit, status, faultMemoryRead, note?, software[]?, valu
   faults[] { code, description?, status, area?, occurred?, details?, snapshots[]? }
 options[] { code, description?, listedBy? }        (only when the vehicle order was read)
 notes[]
-datalog   { about, setupCode, intervalsMs[], modules[] { name, address, values[] } }   (cars; see below)
+datalog   { about, setupCode, intervalsMs[], signals[], modules[] { name, address, signals?, values[] } }   (see below)
 ```
 
 A `?` marks a key that is left out when there is nothing to say.
@@ -80,7 +80,7 @@ A `?` marks a key that is left out when there is nothing to say.
 | `modules` | One entry per control module found on the vehicle. The substance of the report. |
 | `options` | The vehicle's option codes. Left out when the vehicle order could not be read. |
 | `notes` | The report's footnotes, as sentences. |
-| `datalog` | What each module can record in the app's Datalog tab, to make a setup code from. Car reports from app versions that have it; last in the file. |
+| `datalog` | What each module can record in the app's Datalog tab, to make a setup code from. Reports from app versions that have it; last in the file. |
 
 ### `vehicle`
 
@@ -223,14 +223,17 @@ the report has any; and the disclaimer that the values come with no guarantee an
 
 ### `datalog`
 
-The car app's **Datalog** tab records live values from the modules into a CSV file. `datalog` lists, per module, the
-values it can record on the software it runs: `{name, address, values[]}`, `address` as hex text (`"0x12"`), each value
-one line such as `"4807* Engine speed (rpm)"` (its DID, `*` for a commonly logged one, its name and unit). These are
-what the car *can* record, not readings: the report holds no live values.
+Both apps' **Datalog** tab records live values from the modules into a CSV file. `datalog` lists, per module, the
+values it can record on the software it runs: `{name, address, signals?, values[]}`, `address` as hex text (`"0x12"`),
+each value one line. In a car report a line is its DID, `*` for a commonly logged one, its name and unit
+(`"4807* Engine speed (rpm)"`), and a module's `signals` names its common values (`"engine_speed": "4807"`); in a
+Motorrad report a line is its signal id, its name and unit (`"engine_speed Engine speed (rpm)"`). `signals` at the top
+lists the named signals in the order a setup code numbers them. These are what the vehicle *can* record, not
+readings: the report holds no live values.
 
 Use it when live data would help: pick values from it and give the person a **setup code** that picks them in the app.
 [SETUP_CODE.md](SETUP_CODE.md) says how to choose values and how to make the code, with a reference implementation. A
-code fits only the car and app version the report came from.
+code keeps working across app versions and fits any vehicle that has its values.
 
 ## How values are written
 
@@ -552,7 +555,7 @@ module's time at steep lean angles.
   Switched off, the values and their note are simply absent. Car reports have none.
 - **Only faults are listed.** Checks that failed at some point since the memory was last cleared without becoming a
   stored fault are shown in the app but are not in the report.
-- **Not in the report at all:** live sensor values (a car report's `datalog` lists what can be recorded, not
+- **Not in the report at all:** live sensor values (`datalog` lists what can be recorded, not
   readings), coding and settings, and service history; on a motorcycle, module
   software versions; on a car, the mileage, module VINs and the service countdown.
 - **Descriptions are the app's own wording.** They can differ from the text in BMW's workshop software for the same
@@ -578,7 +581,7 @@ A way through that works:
 6. **Say what you can't tell.** The report can't show mechanical condition, wear, crash damage, or anything a module
    doesn't monitor. A fault names a circuit or a signal, and the cause can be the component, its connector, the wiring
    or the module.
-7. **Offer a log where it would help** (cars). If live values would settle the question, pick a few from `datalog` and
+7. **Offer a log where it would help.** If live values would settle the question, pick a few from `datalog` and
    give a setup code, with what to do while it records ([SETUP_CODE.md](SETUP_CODE.md)).
 
 And some cautions:

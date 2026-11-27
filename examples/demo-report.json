@@ -740,5 +740,145 @@
         "Read with VAE Diagwerk for Motorrad v0.4.3 (demo) on Nov 11, 2026, 8:36 AM.",
         "Usage statistics are pulled from module memory. The values may not reflect the vehicle's total life.",
         "Values are as the vehicle's control modules reported them when read, as interpreted by VAE's own analysis of their software. VAE doesn't guarantee they are complete or accurate. This report is not a substitute for an inspection by a qualified technician."
-    ]
+    ],
+    "datalog": {
+        "about": "The values each module can record in the app's Datalog tab. An AI tool can pick some and give the rider a setup code that picks them in the app (Datalog > Setup code); setupCode.guide says how to make one. A value is a line: its signal's id (as signals lists it), its name and unit, or the values it holds.",
+        "setupCode": {
+            "version": 2,
+            "app": "M",
+            "guide": "https://raw.githubusercontent.com/vandelayautollc/diagwerk-health-report/main/SETUP_CODE.md"
+        },
+        "intervalsMs": [
+            100,
+            150,
+            200,
+            250,
+            300,
+            400,
+            500,
+            750,
+            1000,
+            1500,
+            2000,
+            3000,
+            5000,
+            10000,
+            15000,
+            20000,
+            30000
+        ],
+        "signals": [
+            "engine_speed",
+            "tachometer",
+            "throttle",
+            "gear",
+            "gear_indicator",
+            "vehicle_speed",
+            "speedometer",
+            "mixture_correction_1",
+            "mixture_correction_2",
+            "wheel_speeds",
+            "abs_reference_speed",
+            "lean_angle",
+            "roll_rate",
+            "yaw_rate",
+            "front_brake_pressure",
+            "rear_brake_pressure",
+            "brake_switches",
+            "brake_applied",
+            "abs_control",
+            "damping_valves",
+            "preload_position",
+            "battery_voltage",
+            "gear_sensor_voltage",
+            "engine_temperature",
+            "intake_air_temperature",
+            "outside_temperature",
+            "board_temperature",
+            "preload_motor_temperature",
+            "fuel_level",
+            "fuel_volume",
+            "tire_pressures",
+            "tire_temperatures"
+        ],
+        "modules": [
+            {
+                "name": "Engine",
+                "address": "0x12",
+                "values": [
+                    "engine_speed Engine speed (rpm)",
+                    "throttle Throttle (%)",
+                    "gear Gear",
+                    "vehicle_speed Vehicle speed (km/h)",
+                    "mixture_correction_1 Mixture correction 1 (factor)",
+                    "mixture_correction_2 Mixture correction 2 (factor)",
+                    "battery_voltage Battery voltage (V)",
+                    "gear_sensor_voltage Gear sensor voltage (V)",
+                    "engine_temperature Engine temperature (°C)",
+                    "intake_air_temperature Intake air temperature (°C)",
+                    "board_temperature Board temperature (°C)"
+                ]
+            },
+            {
+                "name": "Tire pressure",
+                "address": "0x20",
+                "values": [
+                    "battery_voltage Battery voltage (V)",
+                    "tire_pressures Tire pressures: front (bar); rear (bar)",
+                    "tire_temperatures Tire temperatures: front (°C); rear (°C)"
+                ]
+            },
+            {
+                "name": "ABS",
+                "address": "0x29",
+                "values": [
+                    "vehicle_speed Vehicle speed (km/h)",
+                    "wheel_speeds Wheel speeds: front (km/h); rear (km/h)",
+                    "abs_reference_speed ABS reference speed (km/h)",
+                    "lean_angle Lean angle (°)",
+                    "roll_rate Roll rate (°/s)",
+                    "yaw_rate Yaw rate (°/s)",
+                    "front_brake_pressure Front brake pressure: applied (bar); caliper (bar)",
+                    "rear_brake_pressure Rear brake pressure: applied (bar); caliper (bar)",
+                    "brake_switches Brake switches: front; rear",
+                    "abs_control ABS control: active",
+                    "battery_voltage Battery voltage (V)"
+                ]
+            },
+            {
+                "name": "Suspension (DSA)",
+                "address": "0x39",
+                "values": [
+                    "damping_valves Damping valves: front (mA); rear (mA); steering (mA)",
+                    "preload_position Preload position (steps)",
+                    "battery_voltage Battery voltage (V)",
+                    "preload_motor_temperature Preload motor temperature (°C)"
+                ]
+            },
+            {
+                "name": "Instrument cluster",
+                "address": "0x60",
+                "values": [
+                    "tachometer Tachometer (rpm)",
+                    "gear_indicator Gear indicator",
+                    "speedometer Speedometer (km/h)",
+                    "battery_voltage Battery voltage (V)",
+                    "engine_temperature Engine temperature (°C)",
+                    "board_temperature Board temperature (°C)",
+                    "fuel_level Fuel level (%)",
+                    "fuel_volume Fuel volume (L)"
+                ]
+            },
+            {
+                "name": "Body controller",
+                "address": "0x72",
+                "values": [
+                    "brake_applied Brake applied",
+                    "battery_voltage Battery voltage (V)",
+                    "outside_temperature Outside temperature (°C)",
+                    "fuel_volume Fuel volume (L)"
+                ]
+            }
+        ]
+    }
 }

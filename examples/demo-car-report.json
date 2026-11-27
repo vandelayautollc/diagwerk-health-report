@@ -522,9 +522,10 @@
         "Values are as the vehicle's control modules reported them when read, as interpreted by VAE's own analysis of BMW's diagnostic data. VAE doesn't guarantee they are complete or accurate. This report is not a substitute for an inspection by a qualified technician."
     ],
     "datalog": {
-        "about": "The values each module can record in the app's Datalog tab. An AI tool can pick some and give the driver a setup code that picks them in the app (Datalog > Setup code); setupCode.guide says how to make one. A value is a line: its DID, \"*\" for a common one, its name and unit, or the values it holds.",
+        "about": "The values each module can record in the app's Datalog tab. An AI tool can pick some and give the driver a setup code that picks them in the app (Datalog > Setup code); setupCode.guide says how to make one. A value is a line: its DID, \"*\" for a common one, its name and unit, or the values it holds. A module's signals name the common values the way a code does (engine_speed), with the DID that carries each.",
         "setupCode": {
-            "version": 1,
+            "version": 2,
+            "app": "C",
             "guide": "https://raw.githubusercontent.com/vandelayautollc/diagwerk-health-report/main/SETUP_CODE.md"
         },
         "intervalsMs": [
@@ -546,10 +547,119 @@
             20000,
             30000
         ],
+        "signals": [
+            "engine_speed",
+            "vehicle_speed",
+            "accel_pedal",
+            "throttle_angle",
+            "throttle_angle_target",
+            "engine_torque",
+            "engine_load",
+            "boost_pressure",
+            "boost_pressure_target",
+            "manifold_pressure",
+            "ambient_pressure",
+            "air_mass",
+            "intake_air_temp",
+            "charge_air_temp",
+            "coolant_temp",
+            "coolant_temp_radiator",
+            "oil_temp",
+            "oil_pressure",
+            "fuel_rail_pressure",
+            "fuel_rail_pressure_target",
+            "fuel_low_pressure",
+            "fuel_level",
+            "lambda_b1",
+            "lambda_b2",
+            "lambda_target",
+            "ignition_angle",
+            "knock_retard",
+            "vanos_intake",
+            "vanos_exhaust",
+            "exhaust_temp",
+            "dpf_soot",
+            "injection_quantity",
+            "ambient_temp",
+            "odometer",
+            "battery_voltage",
+            "battery_current",
+            "battery_soc",
+            "gear",
+            "gear_target",
+            "selector_position",
+            "trans_oil_temp",
+            "trans_input_speed",
+            "trans_output_speed",
+            "wheel_speed_fl",
+            "wheel_speed_fr",
+            "wheel_speed_rl",
+            "wheel_speed_rr",
+            "yaw_rate",
+            "lateral_accel",
+            "longitudinal_accel",
+            "brake_pressure",
+            "steering_angle",
+            "steering_torque",
+            "pinion_angle",
+            "cabin_temp",
+            "evaporator_temp",
+            "refrigerant_pressure",
+            "hv_soc",
+            "hv_voltage",
+            "hv_current",
+            "hv_temp",
+            "hv_cell_voltage_min",
+            "hv_cell_voltage_max",
+            "emotor_speed",
+            "emotor_torque",
+            "hv_link_voltage",
+            "charging_power",
+            "battery48_voltage",
+            "battery48_current",
+            "battery48_soc"
+        ],
         "modules": [
             {
                 "name": "DME",
                 "address": "0x12",
+                "signals": {
+                    "engine_speed": "4807",
+                    "vehicle_speed": "4AB1",
+                    "accel_pedal": "480B",
+                    "throttle_angle": "4600",
+                    "throttle_angle_target": "4601",
+                    "engine_torque": "5891",
+                    "engine_load": "5813",
+                    "boost_pressure": "4205",
+                    "boost_pressure_target": "4AB0",
+                    "manifold_pressure": "580B",
+                    "ambient_pressure": "4201",
+                    "air_mass": "5812",
+                    "intake_air_temp": "581E",
+                    "charge_air_temp": "59D4",
+                    "coolant_temp": "4300",
+                    "coolant_temp_radiator": "4A21",
+                    "oil_temp": "4402",
+                    "oil_pressure": "586F",
+                    "fuel_rail_pressure": "58F0",
+                    "fuel_rail_pressure_target": "5837",
+                    "fuel_low_pressure": "58F3",
+                    "fuel_level": "583B",
+                    "lambda_b1": "5889",
+                    "lambda_target": "4704",
+                    "ignition_angle": "580E",
+                    "knock_retard": "554C",
+                    "vanos_intake": "581A",
+                    "vanos_exhaust": "581C",
+                    "exhaust_temp": "55C8",
+                    "dpf_soot": "5444",
+                    "ambient_temp": "5817",
+                    "odometer": "480A",
+                    "battery_voltage": "586A",
+                    "battery_current": "4606",
+                    "battery_soc": "56F0"
+                },
                 "values": [
                     "4201* Ambient pressure (hPa)",
                     "4205* Charging pressure (hPa)",
@@ -1925,6 +2035,21 @@
             {
                 "name": "EGS",
                 "address": "0x18",
+                "signals": {
+                    "engine_speed": "DA34",
+                    "vehicle_speed": "DA1C",
+                    "accel_pedal": "DA2C",
+                    "engine_torque": "442F",
+                    "coolant_temp": "DA26",
+                    "oil_temp": "DA25",
+                    "odometer": "DA23",
+                    "battery_voltage": "DA33",
+                    "gear": "DA2E",
+                    "selector_position": "DA27",
+                    "trans_oil_temp": "DA12",
+                    "trans_input_speed": "DA2A",
+                    "trans_output_speed": "DA2A"
+                },
                 "values": [
                     "442F* Engine torque, actual (Nm)",
                     "DA12* Transmission oil temperature (°C)",
@@ -2064,6 +2189,12 @@
             {
                 "name": "ICM",
                 "address": "0x1C",
+                "signals": {
+                    "yaw_rate": "DBD9",
+                    "lateral_accel": "DBDA",
+                    "longitudinal_accel": "DBDB",
+                    "steering_angle": "DBD4"
+                },
                 "values": [
                     "DBD4* Active steering angles: Driver steering angle (°); Driver steering angle validity; Motor position angle, actual (°); Motor position angle, actual validity; Motor position angle, target (°); Motor position angle, target validity; Total steering angle, raw (°); Total steering angle validity",
                     "DBD9* Yaw rate sensor: Yaw rate (°/s); Yaw rate sensor plausibility",
@@ -2123,6 +2254,14 @@
             {
                 "name": "DSC",
                 "address": "0x29",
+                "signals": {
+                    "vehicle_speed": "DBE4",
+                    "wheel_speed_fl": "DBE4",
+                    "wheel_speed_fr": "DBE4",
+                    "wheel_speed_rl": "DBE4",
+                    "wheel_speed_rr": "DBE4",
+                    "brake_pressure": "DBE5"
+                },
                 "values": [
                     "DBE4* Wheel speed sensors: Wheel speed, front left (km/h); Wheel speed, front right (km/h); Wheel speed, rear left (km/h); Wheel speed, rear right (km/h); Vehicle speed (km/h); Wheel rotation direction, front left; Wheel rotation direction, front right; Wheel rotation direction, rear left; and 6 more",
                     "DBE5* Brake pressure sensors: Brake pressure, circuit 1 (bar); Brake pressure, circuit 2 (bar); Brake pressure, front left (bar); Brake pressure, front right (bar); Brake pressure, rear left (bar); Brake pressure, rear right (bar)",
@@ -2147,6 +2286,10 @@
             {
                 "name": "EPS",
                 "address": "0x30",
+                "signals": {
+                    "steering_torque": "DB99",
+                    "pinion_angle": "DB57"
+                },
                 "values": [
                     "DB57* EPS pinion angle sensor: Pinion angle (°); Pinion angular velocity (°/s); Pinion angle sensor state",
                     "DB99* Steering torque sensor: Steering torque (Nm); Steering torque sensor state",
@@ -2157,6 +2300,12 @@
             {
                 "name": "FEM",
                 "address": "0x40",
+                "signals": {
+                    "vehicle_speed": "D1B5",
+                    "ambient_temp": "D1B5",
+                    "battery_voltage": "DAD6",
+                    "refrigerant_pressure": "D967"
+                },
                 "values": [
                     "D1B5* Window details, driver: Short stroke installed; Motor temperature status; Outside temperature (°C); Motor electronics supplier; Motor electronics software version; Motor electronics parameter version; EEPROM checksum status; Status from other window module; and 6 more",
                     "D967* Refrigerant pressure (bar)",
@@ -2332,6 +2481,13 @@
             {
                 "name": "KOMBI",
                 "address": "0x60",
+                "signals": {
+                    "engine_speed": "D106",
+                    "vehicle_speed": "D107",
+                    "fuel_level": "D11F",
+                    "ambient_temp": "D112",
+                    "battery_voltage": "DA43"
+                },
                 "values": [
                     "D106* Engine speed, instrument cluster display (rpm)",
                     "D107* Vehicle speed, instrument cluster display (km/h)",
@@ -2495,6 +2651,14 @@
             {
                 "name": "IHKA",
                 "address": "0x78",
+                "signals": {
+                    "coolant_temp": "D8D4",
+                    "ambient_temp": "D96B",
+                    "battery_voltage": "DAD8",
+                    "cabin_temp": "D85C",
+                    "evaporator_temp": "D95C",
+                    "refrigerant_pressure": "D968"
+                },
                 "values": [
                     "D85C* Calculated interior temperature (°C)",
                     "D8D4* Coolant temperature, engine (bus) (°C)",
