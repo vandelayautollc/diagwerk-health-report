@@ -19,7 +19,7 @@ you need to read it correctly. It is self-contained: you don't need anything els
 through the diagnostic port:
 
 - **VAE Diagwerk for Motorrad** reads BMW Motorrad motorcycles and scooters from model year 2018 on.
-- **VAE Diagwerk for BMW-ENET** reads BMW, MINI and Rolls-Royce cars with an ENET (Ethernet) diagnostic port over an
+- **VAE Diagwerk for BMW** reads BMW, MINI and Rolls-Royce cars with an ENET (Ethernet) diagnostic port over an
   ENET cable: the F-series generation (from 2008), the G-series generation (from 2015) and the newest cars (from 2024,
   the Neue Klasse and the models built on its electrics).
 
@@ -73,7 +73,7 @@ A `?` marks a key that is left out when there is nothing to say.
 | `schema` | `"vae-diagwerk-health-report/1"`. See [Versions](#versions). |
 | `guide` | The address of this guide. Older exports don't have it. |
 | `about` | One sentence on what the file is. |
-| `app` | The app and version that made the report: `"VAE Diagwerk for Motorrad v0.4.3"`, `"VAE Diagwerk for BMW-ENET v0.1.1"`. Ends in `" (demo)"` for the simulated vehicle. |
+| `app` | The app and version that made the report: `"VAE Diagwerk for Motorrad v0.4.3"`, `"VAE Diagwerk for BMW v0.1.1"` (early car reports say `BMW-ENET` for `BMW`). Ends in `" (demo)"` for the simulated vehicle. |
 | `readAt` | When the vehicle was read, ISO 8601 in UTC: `"2026-11-11T13:36:14Z"`. |
 | `vehicle` | What vehicle this is. |
 | `summary` | Counts over the whole report (numbers). |

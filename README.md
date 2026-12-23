@@ -1,7 +1,7 @@
 # Diagwerk health report format
 
 The **VAE Diagwerk** apps read BMW vehicles through the diagnostic port: **VAE Diagwerk for Motorrad** BMW Motorrad
-motorcycles and scooters, **VAE Diagwerk for BMW-ENET** BMW, MINI and Rolls-Royce cars with an ENET (Ethernet)
+motorcycles and scooters, **VAE Diagwerk for BMW** BMW, MINI and Rolls-Royce cars with an ENET (Ethernet)
 diagnostic port: the F-series, G-series and newer generations. Their health report (every control module's fault memory with snapshot data, plus option codes, FSC
 entitlements, and service data or module software versions) can be exported as a PDF to read or as **JSON to hand to
 an AI assistant**. Both apps write the same layout.
@@ -13,7 +13,7 @@ This repository describes that JSON file, so an assistant that has never seen on
 | [GUIDE.md](GUIDE.md) | **Start here.** What the file is, every key, and the BMW and app background needed to interpret it. Written for an AI assistant; fine for people too. |
 | [schema/health-report-1.schema.json](schema/health-report-1.schema.json) | JSON Schema for `vae-diagwerk-health-report/1`. |
 | [examples/demo-report.json](examples/demo-report.json) | A complete motorcycle report, exported from the Motorrad app's demo mode. |
-| [examples/demo-car-report.json](examples/demo-car-report.json) | A complete car report, exported from the BMW-ENET app's demo mode. |
+| [examples/demo-car-report.json](examples/demo-car-report.json) | A complete car report, exported from the BMW car app's demo mode. |
 | [SETUP_CODE.md](SETUP_CODE.md) | For an assistant: choosing values to log from a report's `datalog` section and giving the person a **setup code** that picks them in the app's Datalog tab (cars and motorcycles). |
 | [tools/setup_code.py](tools/setup_code.py) | Makes and reads setup codes (Python 3, standard library). The reference implementation. |
 
@@ -35,7 +35,7 @@ the odometer), so don't use it to test an assistant's conclusions, only its read
 with imperial units; a report in metric looks the same with km, °C and bar. It ends with the `datalog` section: what
 each module can record, for a setup code.
 
-`examples/demo-car-report.json` is the BMW-ENET app's simulated car (a 2017 F30 with a made-up VIN), in metric units:
+`examples/demo-car-report.json` is the BMW car app's simulated car (a 2017 F30 with a made-up VIN), in metric units:
 active and stored faults, a Check Control message, FSC entitlements in the head unit, each module's software parts,
 the option list, and at the end the `datalog` section: the 1,967 values its modules can record, for a setup code.
 Like the motorcycle's, its values are illustrative, not a vehicle's history.

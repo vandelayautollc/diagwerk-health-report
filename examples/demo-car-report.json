@@ -2,7 +2,7 @@
     "schema": "vae-diagwerk-health-report/1",
     "guide": "https://raw.githubusercontent.com/vandelayautollc/diagwerk-health-report/main/GUIDE.md",
     "about": "Health report of a BMW car (an ENET-based BMW, MINI or Rolls-Royce), read from its control modules over the diagnostic port: each module's fault memory (active and stored faults, with the snapshot records the module saved when a fault occurred), the FSC feature activations in force, and the factory option codes of its vehicle order. Values are text, with their units.",
-    "app": "VAE Diagwerk for BMW-ENET v0.1.0 (demo)",
+    "app": "VAE Diagwerk for BMW v0.1.0 (demo)",
     "readAt": "2026-11-14T20:03:48Z",
     "vehicle": {
         "title": "2017 F30",
@@ -518,7 +518,7 @@
         }
     ],
     "notes": [
-        "Read with VAE Diagwerk for BMW-ENET v0.1.0 (demo) on Nov 14, 2026, 3:03 PM.",
+        "Read with VAE Diagwerk for BMW v0.1.0 (demo) on Nov 14, 2026, 3:03 PM.",
         "Values are as the vehicle's control modules reported them when read, as interpreted by VAE's own analysis of BMW's diagnostic data. VAE doesn't guarantee they are complete or accurate. This report is not a substitute for an inspection by a qualified technician."
     ],
     "datalog": {
