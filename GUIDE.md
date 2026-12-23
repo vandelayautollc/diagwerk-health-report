@@ -177,7 +177,7 @@ Usage statistics carry `"usageStatistic": true`. See [Usage statistics](#usage-s
 
 | Key | Holds |
 | --- | --- |
-| `code` | BMW's fault code, six hex digits: `"3A1460"`. |
+| `code` | BMW's fault code, six hex digits: `"3A1460"`; four on an E-series car: `"29CD"`. |
 | `description` | What the fault is. Left out when the app has no text for the code. |
 | `status` | `"active"` or `"stored"`. |
 | `area` | Motorrad. BMW's function group for the fault: `"Exhaust flap 1"`, `"Fuel filler cap lock"`. For a network fault, `"CAN bus"` and, when known, the sender of the missing message: `"CAN bus · Sensor box"`. Left out when the app has none, which on a car is always, so far. |
@@ -365,10 +365,10 @@ know as it stands instead of expanding it.
 
 ### Fault codes
 
-BMW modules number their faults with BMW's own six-hex-digit codes (`3A1460`, `D3542C`, `480904`). These are not the
-OBD-II P-codes a generic scanner shows, and public lists of them are unreliable: the same number means different things
-in different modules and module variants, between cars and motorcycles too. Always read a code together with its
-module, and rely on the `description` in the file.
+BMW modules number their faults with BMW's own six-hex-digit codes (`3A1460`, `D3542C`, `480904`), or four-digit ones on
+E-series cars (`29CD`). These are not the OBD-II P-codes a generic scanner shows, and public lists of them are
+unreliable: the same number means different things in different modules and module variants, between cars and motorcycles
+too. Always read a code together with its module, and rely on the `description` in the file.
 
 `description` is the app's wording of BMW's fault text for that code in that module. It names the component and the
 kind of failure, in a fixed pattern: *component, what is wrong*. The usual failure kinds:

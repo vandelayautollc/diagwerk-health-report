@@ -227,7 +227,7 @@
       "type": "object",
       "required": ["code", "status"],
       "properties": {
-        "code": { "description": "BMW fault code: six hex digits.", "type": "string", "pattern": "^[0-9A-F]{6}$" },
+        "code": { "description": "BMW fault code: six hex digits, or four on an E-series car.", "type": "string", "pattern": "^([0-9A-F]{4}|[0-9A-F]{6})$" },
         "description": { "description": "Left out when the app has no text for the code.", "type": "string" },
         "status": { "enum": ["active", "stored"] },
         "area": {
